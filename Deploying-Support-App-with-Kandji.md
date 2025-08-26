@@ -103,10 +103,8 @@ path_to_support_app="/Applications/Support.app"
 
 # Check if Support App is installed
 if [[ -e "${path_to_support_app}" ]]; then
-echo "Support App is installed"
   exit 0
 else
-echo "Support App is NOT installed"
   exit 1
 fi
 ```
