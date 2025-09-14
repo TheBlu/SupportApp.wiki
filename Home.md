@@ -16,6 +16,10 @@ The most straightforward and recommended way to configure the app is through a C
 * macOS 12 or higher
 * Any Device Management Service supporting custom Configuration Profiles
 
+## Download
+* Package Installer (includes LaunchAgent): [**Download**](https://github.com/root3nl/SupportApp/releases/latest)
+* Application (zipped): [**Download**](https://github.com/root3nl/SupportApp/releases/latest)
+
 ## Support
 Support App is supported by the community in Mac Admins Slack in the channel [#support-app](https://macadmins.slack.com/archives/C02JD4WCXLH) or create an [issue on GitHub](https://github.com/root3nl/SupportApp/issues).
 
