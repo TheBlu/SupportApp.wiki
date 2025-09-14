@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 
 The Support App is a macOS menu bar app designed to assist organizations in various ways:
 
@@ -12,21 +12,21 @@ Support App was publicly released in 2020 and had since then become a popular to
 
 The most straightforward and recommended way to configure the app is through a Configuration Profile and your Device Management Service.
 
-## Requirements
+# Requirements
 * macOS 12 or higher
 * Any Device Management Service supporting custom Configuration Profiles
 
-## Download
+# Download
 * Package Installer (includes LaunchAgent): [**Download**](https://github.com/root3nl/SupportApp/releases/latest)
 * Application (zipped): [**Download**](https://github.com/root3nl/SupportApp/releases/latest)
 
-## Support
+# Support
 Support App is supported by the community in Mac Admins Slack in the channel [#support-app](https://macadmins.slack.com/archives/C02JD4WCXLH) or create an [issue on GitHub](https://github.com/root3nl/SupportApp/issues).
 
-## Privacy policy
+# Privacy policy
 We value your privacy. To protect your privacy, the Support App does not collect or send any personal data.
 
-## Note and disclaimer
+# Note and disclaimer
 * Root3 developed this application as a side project to add additional value for our customers
 * The application can be used free of charge and is provided ‘as is’, without any warranty
 * Comments and feature request are appreciated. Please file an issue on Github
