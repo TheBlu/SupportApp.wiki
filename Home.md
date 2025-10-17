@@ -13,12 +13,20 @@ Support App was publicly released in 2020 and had since then become a popular to
 The most straightforward and recommended way to configure the app is through a Configuration Profile and your Device Management Service.
 
 # Requirements
-* macOS 12 or higher
+* macOS 14 or higher
 * Any Device Management Service supporting custom Configuration Profiles
 
 # Download
 * Package Installer (includes LaunchAgent): [**Download**](https://github.com/root3nl/SupportApp/releases/latest)
 * Application (zipped): [**Download**](https://github.com/root3nl/SupportApp/releases/latest)
+
+# Technologies
+* Written in Swift and SwiftUI
+* SF Symbols
+* Dark Mode support
+* Notarization
+* Sandboxing
+* Localization in English, Dutch, French, German and Spanish
 
 # Support
 Support App is supported by the community in Mac Admins Slack in the channel [#support-app](https://macadmins.slack.com/archives/C02JD4WCXLH) or create an [issue on GitHub](https://github.com/root3nl/SupportApp/issues).
