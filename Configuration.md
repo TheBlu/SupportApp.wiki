@@ -7,7 +7,7 @@ Support App uses the following preference domain for configuration: `nl.root3.su
 Some preference keys like the icon and status bar icon can point to a file location. Because Support App is sandboxed, not all file locations are allowed. We suggest putting the files in a folder within Application Support such as `/Library/Application Support/Your Company/` where the app can read the contents. Other supported file locations can be found in Apple’s documentation about App Sandbox: https://developer.apple.com/library/archive/documentation/Security/Conceptual/AppSandboxDesignGuide/AppSandboxInDepth/AppSandboxInDepth.html#//apple_ref/doc/uid/TP40011183-CH3-SW17
 
 ## Preference keys
-Below are all available preference keys, categorized in the same way these appear in the Configurator Mode settings
+Below are all available preference keys, categorized in the same way these appear in the Configurator Mode settings.
 
 ### General
 | Preference key | Type | Default value | Description | Example |
@@ -49,3 +49,26 @@ Below are all available preference keys, categorized in the same way these appea
 | OnAppearAction | String | - | Path to privileged script to be executed when Support App is shown by clicking on the menu bar item. The Privileged Helper Tool is required for this feature. | `/usr/local/bin/runs_when_support_appears.zsh` |
 
 ### Rows
+
+| Key | Type | Description | Example |
+| --- | --- | --- | --- |
+| **Rows** | Array | Top-level array containing one or more Row dictionaries. Each Row represents a horizontal section of the interface. | – |
+| **Row** | Dictionary | Container that defines one group or section of items. Each Row can contain one or more Items. | – |
+| **Items** | Array | Array of items within a Row. Each Item defines an element shown in the app such as a button, info tile, or extension-based component. | – |
+
+#### Item dictionary
+
+Each **Item** represents one tile or button in the Support App interface.  
+The `Type` key defines what kind of element it is (for example, “Button”, “InfoItem”, “Extension”, etc.).  
+Other keys control its appearance, behavior, and optional extensions.
+
+| Key | Type | Required | Description | Example |
+| --- | --- | --- | --- | --- |
+| **Type** | String | ✅ | Defines the type of item. Available built-in types include: `Button`, `InfoItem`, `Storage`, `Password`, `Updates`, `Extension`, etc. | `"Button"` |
+| **Title** | String | – | Text displayed as the main title of the item. | `"Open Company Portal"` |
+| **Subtitle** | String | – | Smaller text shown below the title, typically used for additional context. | `"Access to apps and resources"` |
+| **Symbol** | String | – | SF Symbol name used as the item’s icon. If omitted, the default icon for the Type is used. | `"network"` |
+| **Action** | String | – | Command, script path, or URL to be executed when the item is clicked. Supports file paths, URLs (`https://`, `mailto:`), or shell commands. | `"/usr/local/bin/open_portal.zsh"`, `"https://intranet.company.tld"`, `"mailto:support@company.tld"` |
+| **ActionType** | String | – | Defines how the Action is executed. Supported values: `OpenURL`, `RunScript`, `OpenApp`, `Custom`. Defaults automatically based on Action content. | `"OpenURL"` |
+| **ExtensionID** | String | – | Identifier for an external Support Extension. When set, the item will load data or behavior from the specified extension instead of the default type. | `"com.company.extension.softwareupdate"` |
+| **OnAppearAction** | String | – | Command or script executed when the item becomes visible in the interface. Useful for dynamic info items. | `"/usr/local/bin/update_status.zsh"` |
