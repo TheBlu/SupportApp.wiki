@@ -26,6 +26,7 @@ The most straightforward and recommended way to configure the app is through a C
 * Dark Mode support
 * Notarization
 * Sandboxing
+* Enhanced accessibility for VoiceOver and Voice Control
 * Localization in English, Dutch, French, German and Spanish
 
 # Support
