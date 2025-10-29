@@ -10,6 +10,29 @@ Support App uses the following preference domain for configuration: `nl.root3.su
 # File locations
 Some preference keys like the icon and status bar icon can point to a file location. Because Support App is sandboxed, not all file locations are allowed. We suggest putting the files in a folder within Application Support such as `/Library/Application Support/Your Company/` where the app can read the contents. Other supported file locations can be found in Apple’s documentation about App Sandbox: https://developer.apple.com/library/archive/documentation/Security/Conceptual/AppSandboxDesignGuide/AppSandboxInDepth/AppSandboxInDepth.html#//apple_ref/doc/uid/TP40011183-CH3-SW17
 
+# Dependencies
+## Managed Login Item
+A sample Configuration Profile is provided (both signed and unsigned) for macOS 13 and higher to avoid users from disabling the LaunchAgent in System Settings > General > Login Items. The profile uses the Root3 Team ID to only allow signed software from Root3. [**Samples**](https://github.com/root3nl/SupportApp/blob/master/Configuration%20Profile%20Samples/Background%20Item%20Management)
+
+## PPPC
+You need to configure PPPC in the following scenarios:
+- If you are an [App Catalog](https://appcatalog.cloud) customer and using the App Catalog integration. Support App requires additional permissions to be able to perform app updates. 
+- If you use Privileged Scripts and trying to read from or write to protected locations.
+
+To explicitely grant the `SystemPolicyAllFiles` (Full Disk Access) permission in a Privacy Preference Policy Control profile (PPPC), here are the details:
+
+- **Allowed**: `true`
+- **Identifier**: `nl.root3.support`
+- **IdentifierType**: Bundle ID
+- **CodeRequirement**: `anchor apple generic and identifier "nl.root3.support" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "98LJ4XBGYK")`
+
+- **Allowed**: `true`
+- **Identifier**: `/Library/PrivilegedHelperTools/nl.root3.support.helper`
+- **IdentifierType**: Path
+- **CodeRequirement**: `anchor apple generic and identifier "nl.root3.support.helper" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "98LJ4XBGYK")`
+
+A sample Configuration Profile is provided [**here**](https://github.com/root3nl/SupportApp/blob/master/Configuration%20Profile%20Samples/PPPC/PPPC%20-%20Support%20App.mobileconfig)
+
 # Preference keys
 Below are all available preference keys, categorized in the same way these appear in the Configurator Mode settings.
 
