@@ -4,7 +4,7 @@ You can use variables to dynamically populate text fields, like the title, foote
 > **Note**
 > Using Built-in Local Variables or MDM variables depends on the use case you want to achieve or the available variables and you may use both if needed.
 
-#### Built-in local variables
+# Built-in local variables
 Support App supports local variables with device and user details and work independently from your Device Management Service.
 
 The following built-in local variables are available with an example:
@@ -27,9 +27,9 @@ Examples
 > **Note**
 > Built-in local variables are case **sensitive**
 
-#### MDM variables
+# MDM variables
 
-##### Jamf Pro variables
+## Jamf Pro variables
 When using Jamf Pro, variables from Jamf Pro can also be used in the Configuration Profile values to dynamically populate text fields.
 
 Example
