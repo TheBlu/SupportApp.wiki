@@ -1,5 +1,5 @@
 # Introduction
-The easiest way to configure Support App is using its built-in Configurator Mode which allows you to visualize the app, quickly try different layouts, iterate on previous configurations and export the result to a property list of .mobileconfig file to directly upload into your Device Management Service.
+Starting with Support App 3.0, the easiest way to configure it is using its built-in Configurator Mode which allows you to visualize the app, quickly try different layouts, iterate on previous configurations and export the result to a property list of .mobileconfig file to directly upload into your Device Management Service.
 
 # What is Configurator Mode
 Configurator Mode is a special mode in Support App which puts the app in an edit mode where administrators can add/remove rows, add/edit/remove items or configure other settings. When enabled, it loads the current local configuration or managed configuration. It is designed to make configuring Support App as easy as possible and compatible with any Device Management Service.
