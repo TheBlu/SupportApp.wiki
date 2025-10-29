@@ -9,7 +9,6 @@
 * [Welcome Screen](welcome-screen)
 * [Software Update integration](software-update-integration)
 * [App Catalog integration](app-catalog-integration)
-  * [PPPC requirements](pppc-requirements)
 * [Last Reboot](last-reboot)
 
 # Menu Bar Icon
@@ -51,39 +50,40 @@ There are a couple of info items with diagnostics available to choose from. A to
 
 * **Mac Password**: Shows when the user's password expires and supports both local and Active Directory accounts by default. Alternative supported user sources are Jamf Connect, Kerberos SSO Extension and NoMAD. Shows a warning when the expiry reaches the value set in the optional key `PasswordExpiryLimit`. The text label in the item can be modified using the preference key `PasswordLabel`.
 
-* **Extension A and B**: Support App Extensions to show any information. The title, icon must be configured and optionally a link to open an App, URL, User Command or Privileged Command/Script. The value below the title of the Extension must be populated by setting a preference key using a script or command. Extensions can also trigger an orange notification badge alert in both the Extension and menu bar icon. See [How to populate Support App Extensions](#how-to-populate-support-app-extensions) for more information.
+* **Extension A and B**: Support App Extensions to show any information. The title, icon must be configured and optionally a link to open an App, URL, User Command or Privileged Command/Script. The value below the title of the Extension must be populated by setting a preference key using a script or command. Extensions can also trigger an orange notification badge alert in both the Extension and menu bar icon. See [Extensions](https://github.com/root3nl/SupportApp/wiki/Extensions) for more information.
 
 * **App Catalog**: Show available app updates driven by [Root3's App Catalog](https://appcatalog.cloud). It allow users to quickly update applications and show when the automatic update schedule will run next. This integration requires a valid App Catalog subscription and a [free trial](http://appcatalog.cloud/#trial) is available.
 
 # App, link or command shortcuts
-The buttons in the 3rd and 4th row behave as shortcuts to applications or links. Both rows are flexible and can show two or three buttons. The total amount of configurable buttons is possible: 0, 2, 3, 4, 5, 6. You can configure five variables for every of these buttons:
+Items can behave as shortcuts to organization resources. 
 
-* **Title**: Button label
+* **Title**: Primary label
 
 * **Subtitle** (now shown if not configured): An extra string to display when the user hovers over the button
 
-* **Type**: The link type the button should open. The following action types are available:
+* **Action Type**: The link type the button should open. The following action types are available:
   * App
   * URL
   * Command
+  * Privileged Script
 
-* **Link**: Application, URL or command/script to execute:
+* **Action**: Application, URL or command/script to execute:
   * App: Bundle Identifier of the app
   * URL: Link to a webpage or other links that would normaly work like PROTOCOL://URL
   * Command: Zsh command or path to a script. Be aware that this will be executed as the user and therefore has its limitations
   * PrivilegedScript: Path to script to be executed with elevated privileges
 
-* **Symbol**: The symbol shown in the button, see the SF Symbols section how to use these symbols
+* **Symbol**: The SF Symbol shown in the button
 
 # Footer Text
-A footer text can optionally be used to put some additional text at the bottom of the Support App. This supports both text and Emoji. On macOS Monterey and higher, it supports Markdown. Also a great way to put additional information using [Built-in local variables](https://github.com/root3nl/SupportApp?tab=readme-ov-file#built-in-local-variables) Use the preference key `FooterText` to configure the footer.
+A footer text can optionally be used to put some additional text at the bottom of the Support App. This supports both text and Emoji. On macOS Monterey and higher, it supports Markdown. Also a great way to put additional information using [Built-in local variables](https://github.com/root3nl/SupportApp/wiki/Variables) Use the preference key `FooterText` to configure the footer.
 
 # Notification Icon
 The icon shown the about window can be modified by using the preference key `NotificationIcon`.
 
 See an example below:
 
-<img src="/Screenshots/custom_alert.png" width="350">
+<img width="396" height="299" alt="custom_alert" src="https://github.com/user-attachments/assets/ae696e01-7be5-4d1e-92c6-44d913528567" />
 
 > **Note**
 > When using a local file, make sure to put the image in a folder accessible from the App Sandbox. We recommend a subfolder in `/Library/Application Support/` such as `/Library/Application Support/MyOrganization`
@@ -97,16 +97,16 @@ See an example below:
 # Welcome Screen
 An informational window can optionally be shown when the Support App is opened for the first time. It explains the key features to the user before all data is shown. This can be set using the preference key `ShowWelcomeScreen`.
 
-<img src="/Screenshots/welcome_screen.png" width="500">
+<img width="500" alt="welcome_screen" src="https://github.com/user-attachments/assets/849e9155-d8b3-425a-be9c-2dda81cdd37d" />
 
 # Software Update integration
-The Support App shows the current version of macOS and a notification badge if there is an update or upgrade available. Clicking the info item shows more details like the name of the update(s) available and also allows organizations to add a custom text. This can be used to provide more context and explain the user about the organization's update policy or anything else. The text string supports Markdown to style it further and include links. Please check [Built-in local variables](#built-in-local-variables) for an example using Markdown and variables.
+The Support App shows the current version of macOS and a notification badge if there is an update or upgrade available. Clicking the info item shows more details like the name of the update(s) available and also allows organizations to add a custom text. This can be used to provide more context and explain the user about the organization's update policy or anything else. The text string supports Markdown to style it further and include links. Please check [Built-in local variables](https://github.com/root3nl/SupportApp/wiki/Variables) for an example using Markdown and variables.
 
 It allows the user to open System Settings and install the update or upgrade. If there is no update or upgrade available, the popover simply shows "Your Mac is up to date".
 
 If an update declaration is sent using [Declarative Device Management](https://developer.apple.com/documentation/devicemanagement/softwareupdateenforcementspecific) (macOS 14 and higher), the available update will show the enforcement date and time for the update. If present in the declaration, the `DetailsURL` will also show a button "Details" and opens the `DetailsURL` link. 
 
-<img src="/Screenshots/software_update_integration.png" width="600">
+<img width="600" alt="software_update_integration" src="https://github.com/user-attachments/assets/0b6a4679-5e61-4495-9091-204dfa9320b0" />
 
 > **Note**
 > When a deferral is set using the preference key `forceDelayedMajorSoftwareUpdates` in the domain `com.apple.applicationaccess`, major macOS updates will automatically be hidden indefinitely until the key is removed or set to `false`. The amount of days configured for the deferral are ignored. Due to limitations and complexity, it is not supported to automatically show the macOS major update once the deferral days are passed. This behaviour replaces the `HideMajorUpdates` key, previously available in version 2.5 and earlier. More info here: https://developer.apple.com/documentation/devicemanagement/restrictions
@@ -114,24 +114,9 @@ If an update declaration is sent using [Declarative Device Management](https://d
 # App Catalog integration
 The Support App integrates with [Root3's App Catalog](https://appcatalog.cloud). The App Catalog is an automated patch management solution for third party macOS applications. It provides unique features such as a daily update schedule, updating both managed and unmanaged apps and a user facing app to quickly install new applications. As some app updates require user interaction, users may defer an update and want to update at a more convenient time. The Support App periodically checks for available app updates and allows the user to update apps whenever they prefer in an accessible way. The menu bar icon also shows a red notification badge when an update is available to inform the user, similar to macOS updates when `StatusBarIconNotifierEnabled` is set to `true`.
 
-<img src="/Screenshots/app_catalog_integration.png" width="600">
-
-## PPPC requirements
-The Support App requires additional permissions to be able to perform app updates. Therefore you need to explicitely grant the `SystemPolicyAllFiles` (Full Disk Access) permission in a Privacy Preference Policy Control profile (PPPC):
-
-- **Allowed**: `true`
-- **Identifier**: `nl.root3.support`
-- **IdentifierType**: Bundle ID
-- **CodeRequirement**: `anchor apple generic and identifier "nl.root3.support" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "98LJ4XBGYK")`
-
-- **Allowed**: `true`
-- **Identifier**: `/Library/PrivilegedHelperTools/nl.root3.support.helper`
-- **IdentifierType**: Path
-- **CodeRequirement**: `anchor apple generic and identifier "nl.root3.support.helper" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "98LJ4XBGYK")`
-
-A sample Configuration Profile is provided [**here**](https://github.com/root3nl/SupportApp/blob/master/Configuration%20Profile%20Samples/PPPC/PPPC%20-%20Support%20App.mobileconfig)
+<img width="600" alt="app_catalog_integration" src="https://github.com/user-attachments/assets/b1435096-0846-4783-98cf-c3268a780320" />
 
 # Last Reboot
 If `UptimeDaysLimit` is set and the user click on the Last Reboot Info Item, a view is shown where the administrators reboot recommendation is shown. It also provides a button to quickly perform a graceful restart without leaving the Support App.
 
-<img src="/Screenshots/last_reboot.png" width="600">
+<img width="600" alt="last_reboot" src="https://github.com/user-attachments/assets/62a91d64-e188-4c31-bd43-763c0712ee1d" />
