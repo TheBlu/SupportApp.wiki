@@ -1,19 +1,19 @@
 # Introduction
 The configuration of Support App is optimized for use with your Device Management Service. The easiest way to configure the app is using a Configuration Profile so you can use whatever Device Management Service you like, as long as it supports custom Configuration Profiles or other integration/feature to configure 3rd party applications.
 
-## Configurator Mode
+# Configurator Mode
 The easiest way to configure Support App is using its built-in Configurator Mode which allows you to visualize the app, quickly try different layouts, iterate on previous configurations and export the result to a property list of .mobileconfig file to directly upload into your Device Management Service. Please check the Configurator Mode page for more information.
 
-## Preference domain
+# Preference domain
 Support App uses the following preference domain for configuration: `nl.root3.support`
 
-## File locations
+# File locations
 Some preference keys like the icon and status bar icon can point to a file location. Because Support App is sandboxed, not all file locations are allowed. We suggest putting the files in a folder within Application Support such as `/Library/Application Support/Your Company/` where the app can read the contents. Other supported file locations can be found in Apple’s documentation about App Sandbox: https://developer.apple.com/library/archive/documentation/Security/Conceptual/AppSandboxDesignGuide/AppSandboxInDepth/AppSandboxInDepth.html#//apple_ref/doc/uid/TP40011183-CH3-SW17
 
-## Preference keys
+# Preference keys
 Below are all available preference keys, categorized in the same way these appear in the Configurator Mode settings.
 
-### General
+## General
 | Preference key | Type | Default value | Description | Example |
 | --- | --- | --- | --- | --- |
 | **Title** | String | Support | Text shown in the top left corner when the app opens. | “Your Company Name“, “IT Helpdesk“, "Hi $LocalFullName!" etc. |
@@ -22,7 +22,7 @@ Below are all available preference keys, categorized in the same way these appea
 | **ShowWelcomeScreen** | Boolean | false | Shows the welcome screen when Support App is opened for the first time. | true |
 | **StatusBarIconNotifierEnabled** | Boolean | false | Shows a small notification badge in the Status Bar Icon when an info items triggers a warning or notification | true |
 
-### Branding
+## Branding
 | Preference key | Type | Default value | Description | Example |
 | --- | --- | --- | --- | --- |
 | **Logo** | String | App Icon | Remote URL, SF Symbol or path to the logo shown in the top right corner when the app opens. Scales to 48 points maximum height. A subfolder in `/Library/Application Support/` is the recommended location due to sandboxing | `/Library/Application Support/Your Company/logo.png` or `https://domain.tld/url_to_image.png`|
@@ -34,7 +34,7 @@ Below are all available preference keys, categorized in the same way these appea
 | **CustomColor** | String | macOS Accent Color | Custom color for all symbols. Leave empty to use macOS Accent Color. We recommend not to use a very light color as text may become hard to read | HEX color in RGB format like "#8cc63f" |
 | **CustomColorDarkMode** | String | macOS Accent Color | Custom color for all symbols in Dark Mode. Leave empty to use macOS Accent Color or CustomColor if specified. We recommend not to use a very dark color as text may become hard to read | HEX color in RGB format like "#8cc63f" |
 
-### Info items
+## Info items
 | Preference key | Type | Default value | Description | Example |
 | --- | --- | --- | --- | --- |
 | **UptimeDaysLimit** | Integer | 0 (Disabled) | Days of uptime after which a notification badge is shown, disabled by default. Only applicable when the Uptime Info Item is enabled | 7 |
@@ -44,7 +44,7 @@ Below are all available preference keys, categorized in the same way these appea
 | **StorageLimit** | Integer | 0 (Disabled) | Percentage of storage used after which a notification badge is shown, disabled by default. Only applicable when the Storage Info Item is enabled | 80 |
 | **UpdateText** | String | - | The text shown below the software update details popover | "Your organization requires you to update as soon as possible. [More info...](https://URL_TO_YOUR_UPDATE_POLICY)" |
 
-### Advanced
+## Advanced
 | Preference key | Type | Default value | Description | Example |
 | --- | --- | --- | --- | --- |
 | **OpenAtLogin** | Boolean | false | Launch Support (non-PKG version) automatically at login and keep it open. This setting is ignored if a legacy LaunchAgent is installed/active. Keep disabled if you don't want to open Support at login or use your own LaunchAgent | false |
@@ -52,8 +52,7 @@ Below are all available preference keys, categorized in the same way these appea
 | **DisableConfiguratorMode** | Boolean | false | Prevents users from enabling Configurator Mode | true |
 | **OnAppearAction** | String | - | Path to privileged script to be executed when Support App is shown by clicking on the menu bar item. The Privileged Helper Tool is required for this feature. | `/usr/local/bin/runs_when_support_appears.zsh` |
 
-### Rows
-
+## Rows
 | Key | Type | Description | Example |
 | --- | --- | --- | --- |
 | **Rows** | Array | Top-level array containing one or more Row dictionaries. Each Row represents a horizontal section of the interface. | – |
@@ -61,7 +60,7 @@ Below are all available preference keys, categorized in the same way these appea
 | **Items** | Array | Array of items within a Row. Each Item defines an element shown in the app such as a button, info tile, or extension-based component. | – |
 | **Item** | Dictionary | An item inside a Row. Must include **Type**; may include **Title**, **Subtitle**, **Symbol**, **Action**, **ActionType**, **ExtensionID**, **OnAppearAction**. See “Item dictionary” below. | – |
 
-#### Item dictionary
+### Item dictionary
 
 Each **Item** represents one tile or button in the Support App interface.  
 The `Type` key defines what kind of element it is (for example, “Button”, “InfoItem”, “Extension”, etc.).  
@@ -78,7 +77,7 @@ Other keys control its appearance, behavior, and optional extensions.
 | **ExtensionID** | String | – | Identifier for the Support App Extension. This value can be used in a script used in `OnAppearAction` to populate and update the Extension | "tld.yourorganization.extension.description" |
 | **OnAppearAction** | String | – | Command or script executed when the item becomes visible in the interface. Useful for dynamic info items. | `"/usr/local/bin/update_status.zsh"` |
 
-#### Visual hierarchy
+### Visual hierarchy
 Below is a visualization of the hierarchy of `Rows`:
 ```
 Root (Configuration)
@@ -120,7 +119,7 @@ Root (Configuration)
     └── …
 ```
 
-#### Example
+### Example
 Below is an example of how the `Rows` key can be configured:
 ```
 <key>Rows</key>
