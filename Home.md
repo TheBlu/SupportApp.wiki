@@ -10,7 +10,7 @@ Support App is developed by Root3, an organization specialized in managing Apple
 
 Support App was publicly released in 2020 and had since then become a popular tool and used within organizations all over the world.
 
-The most straightforward and recommended way to configure the app is through a Configuration Profile and your Device Management Service.
+The most straightforward and recommended way to configure the app is using Configurator Mode, export to a Configuration Profile and use with your Device Management Service.
 
 # Requirements
 * macOS 14 or higher
@@ -28,14 +28,3 @@ The most straightforward and recommended way to configure the app is through a C
 * Sandboxing
 * Enhanced accessibility for VoiceOver and Voice Control
 * Localization in English, Dutch, French, German and Spanish
-
-# Support
-Support App is supported by the community in Mac Admins Slack in the channel [#support-app](https://macadmins.slack.com/archives/C02JD4WCXLH) or create an [issue on GitHub](https://github.com/root3nl/SupportApp/issues).
-
-# Privacy policy
-We value your privacy. To protect your privacy, the Support App does not collect or send any personal data.
-
-# Note and disclaimer
-* Root3 developed this application as a side project to add additional value for our customers
-* The application can be used free of charge and is provided ‘as is’, without any warranty
-* Comments and feature request are appreciated. Please file an issue on Github
