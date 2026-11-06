@@ -33,6 +33,20 @@ To explicitely grant the `SystemPolicyAllFiles` (Full Disk Access) permission in
 
 A sample Configuration Profile is provided [**here**](https://github.com/root3nl/SupportApp/blob/master/Configuration%20Profile%20Samples/PPPC/PPPC%20-%20Support%20App.mobileconfig)
 
+### Restart from Support App
+The graceful restart from the Last Reboot view and the **Restart** button in [uptime notifications](Features#uptime-notifications) ask System Events to restart the Mac. The first time, macOS asks the user to allow Support App to control System Events. To approve this in advance, add an `AppleEvents` entry to your PPPC profile:
+
+- **Allowed**: `true`
+- **Identifier**: `nl.root3.support`
+- **IdentifierType**: Bundle ID
+- **CodeRequirement**: same as above
+- **AEReceiverIdentifier**: `com.apple.systemevents`
+- **AEReceiverIdentifierType**: Bundle ID
+- **AEReceiverCodeRequirement**: `identifier "com.apple.systemevents" and anchor apple`
+
+## Notifications
+[Uptime notifications](Features#uptime-notifications) are regular macOS notifications. To skip the permission prompt and control how they appear, deploy a Notifications payload (`com.apple.notificationsettings`) for bundle ID `nl.root3.support` with `NotificationsEnabled` set to `true` and `AlertType` set to `2` (Alerts). Alerts stay on screen with the **Restart** button visible, while Banners (`1`) disappear after a few seconds and only show the button on hover.
+
 # Preference keys
 Below are all available preference keys, categorized in the same way these appear in the Configurator Mode settings.
 
@@ -61,6 +75,9 @@ Below are all available preference keys, categorized in the same way these appea
 | Preference key | Type | Default value | Description | Example |
 | --- | --- | --- | --- | --- |
 | **UptimeDaysLimit** | Integer | 0 (Disabled) | Days of uptime after which a notification badge is shown, disabled by default. Only applicable when the Uptime Info Item is enabled | 7 |
+| **UptimeNotificationInterval** | Integer | 0 (Disabled) | Hours between macOS notifications asking the user to restart, once `UptimeDaysLimit` is exceeded. The first notification is shown as soon as the limit is reached and repeats every interval until the Mac is restarted. Requires `UptimeDaysLimit`. See [Uptime notifications](Features#uptime-notifications) | 4 |
+| **UptimeNotificationTitle** | String | Last Reboot: _x_ days ago | Custom title for the uptime notification. Supports `$UptimeDays`, `$UptimeDaysLimit` and [built-in local variables](Variables) | "Time to restart, $LocalFullName" |
+| **UptimeNotificationMessage** | String | Your administrator recommends restarting your Mac every _x_ days | Custom message for the uptime notification. Supports `$UptimeDays`, `$UptimeDaysLimit` and [built-in local variables](Variables) | "Your Mac has been running for $UptimeDays days. Please restart today." |
 | **PasswordType** | String | Apple | The account type to use with the Password info item: local user account (Apple), Jamf Connect, Kerberos SSO Extension or NoMAD. Only applicable when the Password Info Item is enabled | "Apple", "JamfConnect", "KerberosSSO" or "Nomad" |
 | **PasswordExpiryLimit**| Integer | 0 (Disabled) | Days until password expiry after which a notification badge is shown, disabled by default. Only applicable when the Password Info Item is enabled | 14 |
 | **PasswordLabel**| String | Mac Password | Alternative text label shown in the Password info item. Only applicable when the Password Info Item is enabled | "AD Password", "Company Password" |

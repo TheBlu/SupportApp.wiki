@@ -19,6 +19,10 @@ The following built-in local variables are available with an example:
 * **`$LocalIpAddress`**: the current IP address
 * **`$LocalUpdatesAvailable`**: the number of updates available
 
+In `UptimeNotificationTitle` and `UptimeNotificationMessage` two extra variables are available:
+* **`$UptimeDays`**: the current uptime in days
+* **`$UptimeDaysLimit`**: the configured `UptimeDaysLimit`
+
 Examples
 * Set `title` to: "Hi $LocalFullName!"
 * Set `FooterText` to: "Provided by IT with ❤️\nSerial Number: $LocalSerialNumber"

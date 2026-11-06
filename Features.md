@@ -42,7 +42,7 @@ There are a couple of info items with diagnostics available to choose from. A to
 
 * **macOS version** (default): The current version of macOS including major, minor and patch version as well as the marketing name. The marketing name will be easier to understand for your end users. A notification badge will be shown when an Apple Software Update is available. Clicking on this item shows more details and allows the user to initiate the update in System Settings. Additionally there is support for updates enforced by Declarative Device Management and the enforcement date/time is shown if a valid update declaration is detected.
 
-* **Last Reboot** (default): The current uptime. When troubleshooting some issue, the first thing you would like to do is a reboot when the uptime is high. The optional preference key `UptimeDaysLimit` can be used to configure the maximum amount of uptime days recommended by the organization. Exceeding this limit results in a badge counter with exclamation mark in the info item. Users can also restart the Mac gracefully from this info item.
+* **Last Reboot** (default): The current uptime. When troubleshooting some issue, the first thing you would like to do is a reboot when the uptime is high. The optional preference key `UptimeDaysLimit` can be used to configure the maximum amount of uptime days recommended by the organization. Exceeding this limit results in a badge counter with exclamation mark in the info item. Users can also restart the Mac gracefully from this info item. Optionally, a recurring macOS notification can remind users to restart, see [Uptime notifications](#uptime-notifications).
 
 * **Storage Used** (default): The storage percentage used on the boot drive. When hovering with the mouse, the available storage is shown. Clicking on this item opens the macOS built-in Storage Management app. The optional preference key `StorageLimit` can be used to configure the maximum percentage of used storage recommended by the organization. Exceeding this limit results in a badge counter with exclamation mark in the info item.
 
@@ -120,3 +120,28 @@ The Support App integrates with [Root3's App Catalog](https://appcatalog.cloud).
 If `UptimeDaysLimit` is set and the user click on the Last Reboot Info Item, a view is shown where the administrators reboot recommendation is shown. It also provides a button to quickly perform a graceful restart without leaving the Support App.
 
 <img width="600" alt="last_reboot" src="https://github.com/user-attachments/assets/62a91d64-e188-4c31-bd43-763c0712ee1d" />
+
+# Uptime notifications
+When `UptimeDaysLimit` is exceeded, Support App can also show a macOS notification asking the user to restart, without the user having to open the app. Set `UptimeNotificationInterval` to the number of hours between reminders to enable it.
+
+* The first notification is shown as soon as the uptime limit is reached and repeats every `UptimeNotificationInterval` hours until the Mac is restarted. Uptime is checked every 5 minutes.
+* The time of the last notification is remembered, so quitting the app or logging out does not reset the interval. After a restart the cycle starts over once the limit is reached again.
+* A new reminder replaces the previous one in Notification Center instead of stacking up.
+* The notification has a **Restart** button that performs the same graceful restart as the Last Reboot view, so apps can still ask to save unsaved work. Clicking the notification itself opens Support App on the Last Reboot view.
+* Title and message can be customized with `UptimeNotificationTitle` and `UptimeNotificationMessage`. Both support `$UptimeDays` (current uptime in days), `$UptimeDaysLimit` and the [built-in local variables](Variables). When not set, the localized default text is used.
+
+Example:
+
+```xml
+<key>UptimeDaysLimit</key>
+<integer>14</integer>
+<key>UptimeNotificationInterval</key>
+<integer>4</integer>
+<key>UptimeNotificationTitle</key>
+<string>Time to restart, $LocalFullName</string>
+<key>UptimeNotificationMessage</key>
+<string>Your Mac has been running for $UptimeDays days. Please restart to stay secure and up to date.</string>
+```
+
+> **Note**
+> Deploy a Notifications payload to avoid the permission prompt and to show the reminder as a persistent Alert with the Restart button visible. Pre-approve control of System Events with PPPC to avoid the Automation prompt when the user clicks Restart. See [Configuration](Configuration#notifications).
