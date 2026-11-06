@@ -9,7 +9,9 @@
 * [Welcome Screen](welcome-screen)
 * [Software Update integration](software-update-integration)
 * [App Catalog integration](app-catalog-integration)
+* [App Auto-Patch integration](#app-auto-patch-integration)
 * [Last Reboot](last-reboot)
+* [Uptime notifications](#uptime-notifications)
 
 # Menu Bar Icon
 The Menu Bar Icon can be customized to your own image such as a PNG with Alpha Channel, an image from URL or an SF Symbol. Any image will be shown as template to match the rest of the Menu Bar Extras. Icons larger than 22 points will automatically be resized to the recommended 16 points and the aspect ratio will be preserved. Optionally a notification badge can overlay the icon to attract the user's attention when an Apple Software Update is available or any other warning was triggered. Please check the preference key `StatusBarIconNotifierEnabled`.
@@ -53,6 +55,8 @@ There are a couple of info items with diagnostics available to choose from. A to
 * **Extension A and B**: Support App Extensions to show any information. The title, icon must be configured and optionally a link to open an App, URL, User Command or Privileged Command/Script. The value below the title of the Extension must be populated by setting a preference key using a script or command. Extensions can also trigger an orange notification badge alert in both the Extension and menu bar icon. See [Extensions](https://github.com/root3nl/SupportApp/wiki/Extensions) for more information.
 
 * **App Catalog**: Show available app updates driven by [Root3's App Catalog](https://appcatalog.cloud). It allow users to quickly update applications and show when the automatic update schedule will run next. This integration requires a valid App Catalog subscription and a [free trial](http://appcatalog.cloud/#trial) is available.
+
+* **App Auto-Patch**: Show available app updates found by [App Auto-Patch](https://github.com/App-Auto-Patch/App-Auto-Patch) and let users install them with [Installomator](https://github.com/Installomator/Installomator). See [App Auto-Patch integration](#app-auto-patch-integration).
 
 # App, link or command shortcuts
 Items can behave as shortcuts to organization resources. 
@@ -115,6 +119,38 @@ If an update declaration is sent using [Declarative Device Management](https://d
 The Support App integrates with [Root3's App Catalog](https://appcatalog.cloud). The App Catalog is an automated patch management solution for third party macOS applications. It provides unique features such as a daily update schedule, updating both managed and unmanaged apps and a user facing app to quickly install new applications. As some app updates require user interaction, users may defer an update and want to update at a more convenient time. The Support App periodically checks for available app updates and allows the user to update apps whenever they prefer in an accessible way. The menu bar icon also shows a red notification badge when an update is available to inform the user, similar to macOS updates when `StatusBarIconNotifierEnabled` is set to `true`.
 
 <img width="600" alt="app_catalog_integration" src="https://github.com/user-attachments/assets/b1435096-0846-4783-98cf-c3268a780320" />
+
+# App Auto-Patch integration
+Support App can show app updates discovered by [App Auto-Patch](https://github.com/App-Auto-Patch/App-Auto-Patch) (AAP) and let users install them one by one with [Installomator](https://github.com/Installomator/Installomator), similar to the [App Catalog integration](#app-catalog-integration).
+
+Add an item with `Type` set to `AppAutoPatch` to your `Rows` (or choose **Info Item - App Auto-Patch** in Configurator Mode). No other preference keys are needed: the integration is active when App Auto-Patch is installed.
+
+```xml
+<dict>
+    <key>Type</key>
+    <string>AppAutoPatch</string>
+</dict>
+```
+
+**What users see**
+* The **Apps** info item shows the number of pending updates. With `StatusBarIconNotifierEnabled` set to `true`, the menu bar icon shows a red notification badge, the same as for macOS and App Catalog updates.
+* Clicking the item lists each pending app with its icon, installed version and new version. Users can update a single app or choose **Update all**. Updates run one at a time and queued updates can be cancelled.
+* When everything is up to date, **Check for updates** runs App Auto-Patch discovery (`--workflow-discovery-only`). This does not install anything and can take a few minutes.
+
+**How it works**
+* Pending updates are read from the App Auto-Patch report `/Library/Management/AppAutoPatch/xyz.techitout.appAutoPatchReport.plist` when Support App starts, when the popover opens and every 5 minutes when `StatusBarIconNotifierEnabled` is enabled.
+* A single update runs App Auto-Patch's bundled Installomator for that label as root through the Privileged Helper Tool:
+  `/Library/Management/AppAutoPatch/Installomator/Installomator.sh <label> NOTIFY=silent BLOCKING_PROCESS_ACTION=prompt_user LOGO=appstore`
+  If the app is running, the user is asked to quit it first.
+* Installomator does not update the App Auto-Patch report. Support App remembers which version it installed and hides that app until App Auto-Patch's next run refreshes the report. Apps already on the new version are hidden as well.
+
+**Requirements and security**
+* App Auto-Patch must be installed in its default location and have completed at least one discovery run.
+* The Privileged Helper Tool must be installed.
+* Because updates run as root, Support App only runs them when the App Auto-Patch script, its Installomator and the report are owned by root and not writable by group or others, the label only contains letters, digits, `_` and `-`, and the label is listed in the current report.
+
+> **Note**
+> Custom `InstallomatorOptions` configured for App Auto-Patch are not used for updates started from Support App.
 
 # Last Reboot
 If `UptimeDaysLimit` is set and the user click on the Last Reboot Info Item, a view is shown where the administrators reboot recommendation is shown. It also provides a button to quickly perform a graceful restart without leaving the Support App.

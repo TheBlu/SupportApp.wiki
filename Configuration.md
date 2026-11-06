@@ -108,7 +108,7 @@ Other keys control its appearance, behavior, and optional extensions.
 
 | Key | Type | Required | Description | Example |
 | --- | --- | --- | --- | --- |
-| **Type** | String | ✅ | Defines the type of item. Available built-in types include: `ComputerName`, `MacOSVersion`, `Network`, `Password`, `Storage`, `Uptime`, `AppCatalog`, `Extension`, `Button`, `ButtonMedium`, `ButtonSmall` etc. | `"Button"` |
+| **Type** | String | ✅ | Defines the type of item. Available built-in types include: `ComputerName`, `MacOSVersion`, `Network`, `Password`, `Storage`, `Uptime`, `AppCatalog`, `AppAutoPatch`, `Extension`, `Button`, `ButtonMedium`, `ButtonSmall` etc. | `"Button"` |
 | **Title** | String | – | Text displayed as the main title of the item. | “Share My Screen”, “Remote Support“, “Software Updates“ “My core application”, "Company Portal", etc. |
 | **Subtitle** | String | – | Subtitle text will appear under title when the user hovers over the button. Ignored if left empty. | “Click to open“, “Share your screen“ |
 | **Symbol** | String | – | The SF Symbol shown in the button. | `binoculars.fill`, `cursorarrow.click.2` or any other SF Symbol. Please check the SF Symbols app |

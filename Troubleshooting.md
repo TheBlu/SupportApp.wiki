@@ -1,5 +1,5 @@
 # Logging
-Logs can be viewed from Console or Terminal by filtering the subsystems `nl.root3.support` (Support App), `nl.root3.support.helper` (Privileged Helper Tool) and `nl.root3.catalog` (App Catalog).
+Logs can be viewed from Console or Terminal by filtering the subsystems `nl.root3.support` (Support App), `nl.root3.support.helper` (Privileged Helper Tool) and `nl.root3.catalog` (App Catalog). For the App Auto-Patch integration, filter `nl.root3.support` with category `AppAutoPatch`.
 
 An example to stream current logs in Terminal for troubleshooting:
 ```
